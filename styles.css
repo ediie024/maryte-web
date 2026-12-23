@@ -481,14 +481,21 @@ main, .foot { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) { .detail:hover .zoom { transform: scale(calc(var(--z, 1.8) * 1.07)); } }
 
 /* ---------- Curvas de nivel como marca de agua ---------- */
-.story, .contact { isolation: isolate; }
-.story::before, .contact::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none; width: min(95vw, 62rem); aspect-ratio: 1;
-  background-repeat: no-repeat; background-size: 100% 100%;
+/* ---------- Ilustraciones de la tarjeta como fondo ---------- */
+.hero, .story, .care, .contact { position: relative; isolation: isolate; }
+body::after, .hero::before, .story::before, .care::before, .contact::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-color: var(--espresso);
+  -webkit-mask: url("img/fauna.webp") center top / 1400px auto repeat;
+  mask: url("img/fauna.webp") center top / 1400px auto repeat;
+  opacity: 0.09;
 }
-.story::before { right: 0; top: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23f6f2ea' stroke-opacity='0.09' stroke-width='1.2' transform='translate(800 0)'%3E%3Ccircle r='60'/%3E%3Ccircle r='98'/%3E%3Ccircle r='136'/%3E%3Ccircle r='174'/%3E%3Ccircle r='212'/%3E%3Ccircle r='250'/%3E%3Ccircle r='288'/%3E%3Ccircle r='326'/%3E%3Ccircle r='364'/%3E%3Ccircle r='402'/%3E%3Ccircle r='440'/%3E%3Ccircle r='478'/%3E%3Ccircle r='516'/%3E%3Ccircle r='554'/%3E%3Ccircle r='592'/%3E%3Ccircle r='630'/%3E%3Ccircle r='668'/%3E%3Ccircle r='706'/%3E%3Ccircle r='744'/%3E%3Ccircle r='782'/%3E%3C/g%3E%3C/svg%3E"); }
-.contact::before { left: 0; bottom: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%23f6f2ea' stroke-opacity='0.09' stroke-width='1.2' transform='translate(0 800)'%3E%3Ccircle r='60'/%3E%3Ccircle r='98'/%3E%3Ccircle r='136'/%3E%3Ccircle r='174'/%3E%3Ccircle r='212'/%3E%3Ccircle r='250'/%3E%3Ccircle r='288'/%3E%3Ccircle r='326'/%3E%3Ccircle r='364'/%3E%3Ccircle r='402'/%3E%3Ccircle r='440'/%3E%3Ccircle r='478'/%3E%3Ccircle r='516'/%3E%3Ccircle r='554'/%3E%3Ccircle r='592'/%3E%3Ccircle r='630'/%3E%3Ccircle r='668'/%3E%3Ccircle r='706'/%3E%3Ccircle r='744'/%3E%3Ccircle r='782'/%3E%3C/g%3E%3C/svg%3E"); }
-.story, .contact { position: relative; }
+/* capa fija sobre el agua, para las secciones claras */
+body::after { position: fixed; z-index: 0; }
+.hero::before, .story::before, .contact::before { background-color: var(--ivory); opacity: 0.11; }
+@media (max-width: 40rem) {
+  body::after, .hero::before, .story::before, .care::before, .contact::before { -webkit-mask-size: 860px auto; mask-size: 860px auto; }
+}
 
 /* Carrusel: cabecera fija con flechas, contador y barra de progreso */
 .strip-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem; padding-inline: var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; }
