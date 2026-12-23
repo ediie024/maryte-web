@@ -5,25 +5,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mar y Té — Joyería artística de autor · Lima, Perú</title>
   <meta name="description" content="Joyería artística de autor en plata 950 y oro, creada por una bióloga marina en Lima, Perú. Piezas únicas en su especie y encargos a medida.">
-  <meta name="theme-color" content="#f6f2ea">
+  <meta name="theme-color" content="#0a2b2a">
   <meta property="og:title" content="Mar y Té — Joyería artística">
   <meta property="og:description" content="Piezas únicas en su especie. Plata 950 y oro, hechas a mano en Lima, Perú.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Mar y Té">
+  <!-- Al estrenar dominio propio, cambiar estas direcciones -->
+  <meta property="og:url" content="http://j5dsoxxwpx7jdpkgvgpcqyi4.217.216.86.36.sslip.io/">
+  <meta property="og:image" content="http://j5dsoxxwpx7jdpkgvgpcqyi4.217.216.86.36.sslip.io/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mar y Té, joyería artística: dije de plata con delfines">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-180.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "JewelryStore",
+    "name": "Mar y Té",
+    "description": "Joyería artística de autor en plata 950 y oro, creada por una bióloga marina en Lima, Perú.",
+    "url": "http://j5dsoxxwpx7jdpkgvgpcqyi4.217.216.86.36.sslip.io/",
+    "image": "http://j5dsoxxwpx7jdpkgvgpcqyi4.217.216.86.36.sslip.io/img/compartir.jpg",
+    "telephone": "+51965369110",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
+    "sameAs": ["https://www.instagram.com/maryte_arte/", "https://www.tiktok.com/@mar.y.t3"]
+  }
+  </script>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#coleccion">Saltar al contenido</a>
   <canvas class="water" aria-hidden="true"></canvas>
 
-  <header class="bar" id="top">
+  <header class="bar on-dark">
     <a class="logo" href="#top" aria-label="Mar y Té, joyería artística. Inicio">
       <span class="logo-name">Mar <em>y</em> Té</span>
       <span class="logo-sub">Joyería artística</span>
     </a>
-    <nav class="bar-nav" aria-label="Principal">
+    <nav class="bar-nav" id="menu" aria-label="Principal">
       <a href="#coleccion">Colección</a>
       <a href="#historia">Historia</a>
       <a href="#a-medida">A medida</a>
@@ -31,6 +55,7 @@
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="bar-cta" data-consulta="Hola Mar y Té, vi su web y quisiera consultar por una pieza." href="https://ig.me/m/maryte_arte">Escríbeme</a>
+    <button type="button" class="bar-menu" aria-expanded="false" aria-controls="menu"><span class="bar-menu-label">Menú</span><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 2h18"/><path d="M1 10h18"/></svg></button>
   </header>
 
   <main>
@@ -141,10 +166,12 @@
             <a class="ask" data-consulta="Hola Mar y Té, quisiera consultar por la Pulsera Pez." href="https://ig.me/m/maryte_arte">Consultar esta pieza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
           </figcaption>
         </figure>
+        <span class="ink ink-ballena reveal" aria-hidden="true"></span>
       </div>
 
       <!-- Tiburones -->
       <div class="room room-tiburones">
+        <span class="ink ink-tiburon reveal" aria-hidden="true"></span>
         <h3 class="room-title reveal">Tiburones</h3>
         <blockquote class="epigraph reveal" style="--i:1">Diseños que nacen de observar a los animales del mar.</blockquote>
 
@@ -203,6 +230,7 @@
             <a class="ask" data-consulta="Hola Mar y Té, quisiera consultar por el Anillo Perla." href="https://ig.me/m/maryte_arte">Consultar esta pieza <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5"/></svg></a>
           </figcaption>
         </figure>
+        <span class="ink ink-coral reveal" aria-hidden="true"></span>
       </div>
     </section>
 
@@ -256,10 +284,15 @@
         <h2 id="h-medida" class="reveal">Una pieza hecha para ti</h2>
         <p class="reveal" style="--i:1">¿Tienes una idea, una flor, un animal, una fecha? Cuéntamela y la convertimos en una joya única.</p>
         <a class="btn btn-dark reveal" style="--i:2" data-consulta="Hola Mar y Té, me gustaría encargar una pieza a medida." href="https://ig.me/m/maryte_arte">Pedir una pieza a medida</a>
+        <figure class="proof reveal" style="--i:3">
+          <img class="proof-sketch" src="img/boceto.webp" width="900" height="530" loading="lazy" alt="Boceto a tinta de los Aretes Orquídea, con medidas de 1 cm y la nota plata 950">
+          <img class="proof-piece" src="img/aretes-detalle.webp" width="700" height="700" loading="lazy" alt="Los Aretes Orquídea terminados en plata, sobre la palma de una mano">
+          <figcaption>Aretes Orquídea: del cuaderno a la mano.</figcaption>
+        </figure>
       </div>
       <ol class="steps">
         <li class="reveal"><span class="step-n">1</span><div><h3>Conversamos</h3><p>Me cuentas qué quieres decir con la pieza, para quién es y qué medida necesitas.</p></div></li>
-        <li class="reveal" style="--i:1"><span class="step-n">2</span><div><h3>Boceto</h3><p>Lo dibujo en el cuaderno y lo revisamos juntas, con medidas y materiales.</p></div></li>
+        <li class="reveal" style="--i:1"><span class="step-n">2</span><div><h3>Boceto</h3><p>Lo dibujo en el cuaderno y lo revisamos contigo, con medidas y materiales.</p></div></li>
         <li class="reveal" style="--i:2"><span class="step-n">3</span><div><h3>Taller</h3><p>La pieza se trabaja a mano, en plata 950 u oro, una sola vez.</p></div></li>
         <li class="reveal" style="--i:3"><span class="step-n">4</span><div><h3>Tu caja</h3><p>La experiencia no termina al abrir la caja: cada joya llega presentada con cuidado.</p></div></li>
       </ol>
@@ -299,13 +332,26 @@
   </main>
 
   <footer class="foot">
-    <a class="logo logo-outline" href="#top" aria-label="Volver arriba">
+    <a class="logo logo-outline" href="#top" aria-label="Mar y Té. Volver arriba">
       <span class="logo-name">Mar <em>y</em> Té</span>
       <span class="logo-sub">Joyería artística</span>
     </a>
-    <p>Lima, Perú</p>
-    <p>© 2026 Mar y Té. Piezas únicas en su especie.</p>
+    <nav class="foot-nav" aria-label="Pie de página">
+      <a href="#coleccion">Colección</a>
+      <a href="#historia">Historia</a>
+      <a href="#a-medida">A medida</a>
+      <a href="#cuidados">Cuidados</a>
+      <a href="https://www.instagram.com/maryte_arte/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@mar.y.t3" target="_blank" rel="noopener">TikTok</a>
+    </nav>
+    <p>© 2026 Mar y Té. Lima, Perú.</p>
   </footer>
+
+  <!-- Visor de fotos completas -->
+  <dialog class="viewer" aria-label="Foto completa">
+    <button type="button" class="viewer-close" aria-label="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+    <div class="viewer-info"><p class="name"></p><p class="meta"></p><a class="btn btn-light" target="_blank" rel="noopener">Consultar esta pieza</a></div>
+  </dialog>
 
   <script src="main.js"></script>
 </body>

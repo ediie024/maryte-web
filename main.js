@@ -286,3 +286,50 @@ if (car) {
   });
   window.addEventListener("pointerup", () => { down = false; scroller.classList.remove("is-drag"); });
 }
+
+// Menú en celular
+const menuBtn = document.querySelector(".bar-menu");
+if (menuBtn) {
+  const nav = document.querySelector(".bar-nav");
+  const setMenu = (open) => {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.querySelector(".bar-menu-label").textContent = open ? "Cerrar" : "Menú";
+    bar.classList.toggle("is-open", open);
+    document.documentElement.style.overflow = open ? "hidden" : "";
+    document.querySelectorAll("main, .foot").forEach((el) => (el.inert = open));
+  };
+  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && bar.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  window.matchMedia("(min-width: 62rem)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+}
+
+// Visor: los marcos recortan la foto; al tocarla se ve completa
+const viewer = document.querySelector(".viewer");
+if (viewer && viewer.showModal) {
+  const vImg = new Image();
+  viewer.querySelector(".viewer-close").after(vImg);
+  document.querySelectorAll(".piece").forEach((piece) => {
+    const img = piece.querySelector("img");
+    const name = piece.querySelector(".name").textContent;
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "frame-open";
+    open.setAttribute("aria-label", `Ver la foto completa: ${name}`);
+    open.addEventListener("click", () => {
+      vImg.src = img.src;
+      vImg.alt = img.alt;
+      viewer.querySelector(".name").textContent = name;
+      viewer.querySelector(".meta").textContent = piece.querySelector(".meta").textContent;
+      viewer.querySelector(".btn").href = piece.querySelector(".ask").href;
+      viewer.showModal();
+      document.documentElement.style.overflow = "hidden";
+    });
+    piece.querySelector(".frame").append(open);
+  });
+  viewer.querySelector(".viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => (document.documentElement.style.overflow = ""));
+}
